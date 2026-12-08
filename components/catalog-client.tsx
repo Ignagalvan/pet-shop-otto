@@ -1,10 +1,11 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { Filter, PawPrint, SearchX, SlidersHorizontal, X } from 'lucide-react'
+import { Filter, PawPrint, Search, SearchX, SlidersHorizontal, X } from 'lucide-react'
 import { ProductCard } from './product-card'
 import type { CatalogOption } from '@/lib/catalog'
 import type { Product } from '@/lib/types'
+import { matchesCatalogSearch } from '@/lib/catalog-search'
 
 type InitialFilters = {
   q?: string
@@ -35,14 +36,14 @@ export function CatalogClient({
   const [inStock, setInStock] = useState(false)
   const [sort, setSort] = useState('featured')
   const [mobileFilters, setMobileFilters] = useState(false)
-  const query = (initial.q ?? '').trim().toLowerCase()
+  const [search, setSearch] = useState(initial.q ?? '')
+  const query = search.trim()
   const selectedPet = petTypes.find((item) => item.slug === pet)
   const selectedCategory = categories.find((item) => item.slug === category)
 
   const filtered = useMemo(() => {
     const result = products.filter((product) => {
-      const searchable = `${product.name} ${product.brand} ${product.category} ${product.description}`.toLowerCase()
-      if (query && !searchable.includes(query)) return false
+      if (!matchesCatalogSearch(product, query)) return false
       if (pet && !product.petTypes.includes(pet as never)) return false
       if (category && product.category !== category) return false
       if (brand && product.brand !== brand) return false
@@ -59,8 +60,9 @@ export function CatalogClient({
     })
   }, [brand, category, inStock, onlyOffers, pet, products, query, sort])
 
-  const hasFilters = Boolean(pet || category || brand || onlyOffers || inStock)
+  const hasFilters = Boolean(query || pet || category || brand || onlyOffers || inStock)
   const reset = () => {
+    setSearch('')
     setPet('')
     setCategory('')
     setBrand('')
@@ -102,6 +104,15 @@ export function CatalogClient({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:py-12">
+      <div role="search" aria-label="Buscar dentro del catálogo" className="mb-6 rounded-2xl border border-brand/15 bg-card p-4 shadow-sm sm:p-5">
+        <label htmlFor="catalog-search" className="mb-2 block text-sm font-extrabold text-foreground">Buscá un producto</label>
+        <div className="relative">
+          <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-brand" />
+          <input id="catalog-search" type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Nombre o marca, por ejemplo: Agility gato" aria-describedby="catalog-search-help" aria-controls="catalog-results" autoComplete="off" className="h-12 w-full rounded-xl border border-border bg-background pl-12 pr-12 text-base text-foreground outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand/20 [&::-webkit-search-cancel-button]:appearance-none" />
+          {search ? <button type="button" onClick={()=>setSearch('')} aria-label="Limpiar búsqueda del catálogo" className="absolute right-1 top-1 flex size-10 items-center justify-center rounded-lg text-brand hover:bg-brand-light focus-visible:outline-2 focus-visible:outline-brand"><X aria-hidden="true" className="size-5" /></button> : null}
+        </div>
+        <p id="catalog-search-help" className="mt-2 text-xs text-muted-foreground">La búsqueda se combina con los filtros que elijas.</p>
+      </div>
       {selectedPet ? (
         <div className="mb-6 flex flex-wrap items-center gap-2 rounded-2xl border border-brand/15 bg-brand-light/65 px-4 py-3 text-sm">
           <span className="flex size-8 items-center justify-center rounded-full bg-brand text-white">
@@ -128,12 +139,12 @@ export function CatalogClient({
         <div>
           <p className="text-sm font-semibold text-muted-foreground">
             {query
-              ? `Resultados para “${initial.q}”`
+              ? `Resultados para “${query}”`
               : selectedPet
                 ? `Opciones pensadas para ${selectedPet.label.toLocaleLowerCase('es')}`
                 : 'Todo para cuidar a tu mascota'}
           </p>
-          <p className="mt-1 text-sm font-bold text-foreground">
+          <p role="status" aria-live="polite" aria-atomic="true" className="mt-1 text-sm font-bold text-foreground">
             {filtered.length} {filtered.length === 1 ? 'producto' : 'productos'}
           </p>
         </div>
@@ -150,7 +161,7 @@ export function CatalogClient({
         </div>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-[240px_minmax(0,1fr)]">
+      <div id="catalog-results" className="grid gap-8 lg:grid-cols-[240px_minmax(0,1fr)]">
         <aside className="hidden rounded-2xl border border-border bg-card p-5 shadow-sm lg:block">
           {filters}
         </aside>

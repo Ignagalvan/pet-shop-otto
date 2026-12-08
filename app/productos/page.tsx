@@ -25,6 +25,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
         titleHref="#primer-producto"
       />
       <CatalogClient
+        key={read('q') ?? ''}
         products={products}
         options={options}
         initial={{
