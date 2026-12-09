@@ -1,6 +1,7 @@
 import { WHATSAPP_NUMBER } from './data'
 
 export function waLink(message: string, number = WHATSAPP_NUMBER): string {
+  if (process.env.NEXT_PUBLIC_OTTO_INTEGRATED_REVIEW === '1') return `/prueba-whatsapp?mensaje=${encodeURIComponent(message)}`
   const digits = number.replace(/\D/g, '') || WHATSAPP_NUMBER
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`
 }

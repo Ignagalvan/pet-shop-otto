@@ -14,10 +14,12 @@ type ProductPaginationProps = {
   totalPages: number
   query: string
   status: string
+  view?: 'fichas'
 }
 
-function buildPageHref(query: string, status: string, page: number) {
+export function buildPageHref(query: string, status: string, page: number, view?: 'fichas') {
   const params = new URLSearchParams()
+  if (view) params.set('vista', view)
   if (query) params.set('q', query)
   if (status !== 'todos') params.set('estado', status)
   if (page > 1) params.set('pagina', String(page))
@@ -50,6 +52,7 @@ export function ProductPagination({
   totalPages,
   query,
   status,
+  view,
 }: ProductPaginationProps) {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
@@ -57,7 +60,7 @@ export function ProductPagination({
 
   function goToPage(page: number) {
     startTransition(() => {
-      router.push(buildPageHref(query, status, page))
+      router.push(buildPageHref(query, status, page, view))
     })
   }
 
@@ -79,7 +82,7 @@ export function ProductPagination({
 
         <div className="flex items-center gap-1.5">
           <Link
-            href={buildPageHref(query, status, 1)}
+            href={buildPageHref(query, status, 1, view)}
             aria-label="Ir a la primera página"
             aria-disabled={currentPage === 1}
             className={`${navigationClass} ${
@@ -90,7 +93,7 @@ export function ProductPagination({
           </Link>
 
           <Link
-            href={buildPageHref(query, status, Math.max(currentPage - 1, 1))}
+            href={buildPageHref(query, status, Math.max(currentPage - 1, 1), view)}
             aria-label="Ir a la página anterior"
             aria-disabled={currentPage === 1}
             className={`${navigationClass} ${
@@ -109,7 +112,7 @@ export function ProductPagination({
                 <div key={page} className="flex items-center gap-1.5">
                   {hasGap && <span className="px-1 text-muted-foreground">…</span>}
                   <Link
-                    href={buildPageHref(query, status, page)}
+                    href={buildPageHref(query, status, page, view)}
                     aria-current={page === currentPage ? 'page' : undefined}
                     className={`relative inline-flex size-10 items-center justify-center rounded-xl border text-sm font-extrabold transition ${
                       page === currentPage
@@ -132,6 +135,7 @@ export function ProductPagination({
               query,
               status,
               Math.min(currentPage + 1, totalPages),
+              view,
             )}
             aria-label="Ir a la página siguiente"
             aria-disabled={currentPage === totalPages}
@@ -143,7 +147,7 @@ export function ProductPagination({
           </Link>
 
           <Link
-            href={buildPageHref(query, status, totalPages)}
+            href={buildPageHref(query, status, totalPages, view)}
             aria-label="Ir a la última página"
             aria-disabled={currentPage === totalPages}
             className={`${navigationClass} ${

@@ -25,6 +25,7 @@ export type StockStatus = 'disponible' | 'poco' | 'agotado' | 'pedido'
 export type ProductTag = 'oferta' | 'nuevo' | 'mas-vendido' | 'ultimas'
 
 export interface Variant {
+  weightKg?: number
   acceptsBackorder?: boolean
   id: string
   label: string

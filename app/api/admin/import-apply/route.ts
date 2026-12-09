@@ -2,10 +2,12 @@ import { NextResponse } from 'next/server'
 import { parseOttoWorkbook } from '@/lib/imports/otto-parser'
 import { isSupabaseConfigured } from '@/lib/supabase/config'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
+import { worksheetEnabled } from '@/lib/planilla/feature'
 
 const MAX_FILE_SIZE = 15 * 1024 * 1024
 
 export async function POST(request: Request) {
+  if (worksheetEnabled()) return NextResponse.json({ error: 'Usá la revisión de Excel desde Planilla para preservar el stock actual.' }, { status: 409 })
   if (!isSupabaseConfigured()) {
     return NextResponse.json({ error: 'Supabase no está configurado.' }, { status: 503 })
   }

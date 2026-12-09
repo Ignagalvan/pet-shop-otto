@@ -1,0 +1,83 @@
+.workbook { position: relative; height: calc(100dvh - 96px); padding: 4px; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; color: #222; background: #f3f3f3; border: 1px solid #ccc; }
+.expanded { position: fixed; inset: var(--worksheet-banner-offset,0px) 0 0; height: auto; z-index: 40; }
+.viewBar { display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px; background: white; border-bottom: 1px solid #ccc; }
+.viewBar h1 { font-size: 15px; font-weight: 700; color: #174a7e; }
+.viewBar h1,.viewBar button { display: inline-flex; align-items: center; gap: 7px; }
+.appToolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px; margin: 4px 0; flex-shrink: 0; max-height: 25dvh; overflow: auto; background: #fff; border: 1px solid #d5dfeb; border-radius: 10px; box-shadow: 0 2px 5px #174a7e0a; }
+.appToolbar>div { display: flex; flex-wrap: wrap; gap: 7px; padding-right: 10px; border-right: 1px solid #dce3ec; }
+.appToolbar>div:last-child { border: 0; }
+.appToolbar button,.appToolbar a { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 7px 10px; border: 1px solid #c9d6e5; border-radius: 7px; background: #f5f8fc; color: #174a7e; font: 600 12px Arial,sans-serif; text-decoration: none; }
+.appToolbar button:hover,.appToolbar a:hover { background: #e7f0fb; }
+.appToolbar svg { width: 17px; height: 17px; flex-shrink: 0; }
+.appToolbar .primaryAction { background: #174a7e; color: white; border-color: #174a7e; }
+.message>button { margin-left: 8px; border: 1px solid #b78024; border-radius: 5px; padding: 4px 8px; background: white; }
+.viewBar button { border: 1px solid #aaa; border-radius: 4px; background: #fff; padding: 5px 10px; font: 12px Arial,sans-serif; }
+.sheetArea { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
+.header { flex-shrink: 0; max-height: 22dvh; overflow: auto; }
+.sheetArea>.tools { flex-shrink: 0; max-height: 20dvh; overflow: auto; }
+.sheetArea>p:empty { display: none; }
+.header,.tools,.formulaBar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px; background: #f7f7f7; border: 1px solid #ccc; font: 12px Arial,sans-serif; }
+.header>strong { color: #176b44; margin-right: 12px; font-size: 15px; }
+.workbook button { cursor: pointer; }
+.workbook button:disabled { cursor: default; opacity: .5; }
+.header button,.tools button,.formulaBar button,.newSheet button,.importPreview button { padding: 5px 9px; border: 1px solid #aaa; border-radius: 3px; background: white; }
+.header a { text-decoration: underline; }
+.message { min-height: 21px; font-size: 13px; margin: 6px; }
+.formulaBar { background: white; }
+.formulaBar>strong { min-width: 52px; text-align: center; }
+.formulaBar>input { flex: 1; min-width: 220px; border: 1px solid #bbb; padding: 5px; }
+.tools label { display: inline-flex; gap: 5px; align-items: center; }
+.tools input[type=color] { height: 25px; width: 30px; }
+.tools select { border: 1px solid #aaa; padding: 5px; background: white; }
+.tools>span { margin-left: auto; color: #555; }
+.viewport { width: 100%; flex: 1 1 0; min-height: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid #aaa; background: white; }
+.grid { border-spacing: 0; border-collapse: separate; table-layout: fixed; width: max-content; font: 11pt 'Aptos Narrow','Arial Narrow',Arial,sans-serif; }
+.grid th { position: sticky; top: 0; background: #eee; font: 11px Arial,sans-serif; text-align: center; min-width: 32px; z-index: 2; }
+.grid tr>th { position: sticky; left: 0; }
+.grid tbody th { top: auto; z-index: 1; }
+.grid td,.grid th { border-right: 1px solid #c9c9c9; border-bottom: 1px solid #c9c9c9; padding: 0; height: 23px; }
+.grid td { white-space: nowrap; overflow: hidden; vertical-align: middle; }
+.grid td>button { display: block; width: 100%; min-height: 22px; padding: 0 4px; text-align: inherit; font: inherit; color: inherit; line-height: 1.1; }
+.grid td[data-selected=true] { box-shadow: inset 0 0 0 2px #217346; }
+.grid td>input { width: 100%; font: inherit; background: white; color: black; padding: 1px 3px; outline: 2px solid #217346; outline-offset: -2px; }
+.tabs { display: flex; flex-shrink: 0; overflow-x: auto; gap: 0; border: 1px solid #bbb; background: #eee; margin-top: 4px; min-height: 42px; }
+.tabs button { white-space: nowrap; padding: 10px 16px; border-right: 1px solid #ccc; font-size: 12px; }
+.tabs button[aria-current=page] { background: white; color: #176b44; font-weight: bold; border-bottom: 3px solid #217346; }
+.newSheet { display: flex; flex-shrink: 0; flex-wrap: wrap; gap: 12px; align-items: end; margin: 4px 0; padding: 10px; max-height: 30dvh; overflow: auto; border: 1px solid #bbb; background: white; }
+.newSheet label { display: grid; gap: 4px; font-size: 12px; }
+.newSheet input,.newSheet select { border: 1px solid #aaa; padding: 6px; }
+.importPreview { padding: 15px; flex-shrink: 0; background: white; border: 1px solid #aaa; max-height: 35dvh; overflow: auto; }
+.importPreview>div { display: flex; align-items: center; gap: 15px; padding: 5px; }
+.warning { background: #fff0d2; color: #913f00; padding: 8px; font-size: 12px; }
+.footnote { flex-shrink: 0; font-size: 11px; color: #555; margin: 3px 4px; }
+.protectionTools { display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:7px 10px;background:#edf5fc;border-bottom:1px solid #cbd8e3;font:12px Arial,sans-serif;flex-shrink:0; }
+.protectionTools label { display:flex;align-items:center;gap:6px; }
+.protectionTools input { width:115px;background:white;border:1px solid #aebfce;border-radius:5px;padding:6px; }
+.protectionTools button { background:white;border:1px solid #b8c9d8;border-radius:5px;padding:7px 10px; }
+.protectionTools span { color:#4d6478; }
+.grid td[data-locked='true'] { background-image:repeating-linear-gradient(135deg,transparent,transparent 6px,#36566b08 6px,#36566b08 8px); }
+.cellLock { font:9px Arial,sans-serif;color:#60778b; }
+.appToolbar { overflow:visible;max-height:none;position:relative;z-index:12; }
+.menu { position:relative;font:12px Arial,sans-serif; }
+.menu>summary { cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;min-height:36px;padding:7px 12px;border:1px solid #c7d6e4;border-radius:7px;background:#f5f8fc;color:#174a7e;font-weight:600; }
+.menu>summary::-webkit-details-marker { display:none; }
+.menu>summary::after { content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 2px 4px; }
+.menu[open]>summary { background:#e7f0fb;border-color:#82a9cc; }
+.menu>summary:focus-visible { outline:2px solid #174a7e;outline-offset:2px; }
+.menu>div { position:absolute;top:42px;left:0;z-index:25;width:min(365px,80vw);max-height:55dvh;overflow:auto;padding:15px;display:flex;flex-direction:column;gap:9px;background:white;border:1px solid #becfdf;border-radius:9px;box-shadow:0 10px 30px #174a7e25;line-height:1.5; }
+.appToolbar>div:last-child .menu>div { left:auto;right:0; }
+.menu strong { font-weight:700;color:#174a7e; }
+.menu p { margin:0;color:#456077; }
+.modalForm { display:flex;flex-direction:column;gap:15px;font:14px Arial,sans-serif;line-height:1.5; }
+.modalForm>p,.modalForm>small { color:#536f85; }
+.modalForm label { display:flex;flex-direction:column;gap:6px;font-weight:600; }
+.modalForm input,.modalForm select { width:100%;padding:10px 11px;border:1px solid #bacddd;border-radius:7px;background:white;font-weight:400; }
+.modalForm .twoFields { display:grid;grid-template-columns:1fr 1fr;gap:15px; }
+.modalForm footer { display:flex;justify-content:flex-end;gap:9px;border-top:1px solid #dce6ee;padding-top:15px; }
+.modalForm button { border:1px solid #bfd0df;border-radius:7px;padding:9px 15px; }
+.modalForm .primaryAction { background:#174a7e;color:white;border-color:#174a7e; }
+.modalForm .formMessage { color:#a72d25; }
+.importModal { display:flex;flex-direction:column;gap:12px;font:13px Arial,sans-serif;line-height:1.5; }
+.importModal h3 { font-weight:700; }
+.importModal button { padding:8px 11px;border:1px solid #bed0e0;background:#f3f8fc;border-radius:6px; }
+.importModal>div { display:flex;align-items:center;justify-content:space-between;gap:10px; }

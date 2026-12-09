@@ -5,6 +5,11 @@ import { ProductPagination } from '@/components/admin/product-pagination'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
 import { getProductImageUrl } from '@/lib/supabase/storage'
 import { ProductSelection, ProductSelectionCheckbox } from '@/components/admin/product-selection'
+import { worksheetEnabled } from '@/lib/planilla/feature'
+import { integratedReviewEnabled } from '@/lib/planilla/integrated-guard'
+import { requireStaff } from '@/lib/supabase/staff'
+import { AdminWorksheet } from '@/components/planilla/admin-worksheet'
+import type { SheetState } from '@/lib/planilla/model'
 
 export const metadata = { title: 'Administrar productos' }
 
@@ -41,9 +46,15 @@ const currency = new Intl.NumberFormat('es-AR', {
 export default async function AdminProductsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; estado?: string; pagina?: string }>
+  searchParams: Promise<{ q?: string; estado?: string; pagina?: string; vista?: string }>
 }) {
   const params = await searchParams
+  if (worksheetEnabled() && params.vista !== 'fichas') {
+    const { supabase: local, user } = await requireStaff()
+    const { data, error } = await local.rpc('get_admin_worksheet')
+    if (error) return <p role="alert" className="p-6 text-red-700">No pudimos leer los productos: {error.message}</p>
+    return <AdminWorksheet initial={data as SheetState} owner={user.id} review={integratedReviewEnabled()} />
+  }
   const query = params.q?.trim() ?? ''
   const status = params.estado ?? 'todos'
   const requestedPage = Math.max(Number(params.pagina) || 1, 1)
@@ -116,11 +127,13 @@ export default async function AdminProductsPage({
     <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8 lg:py-9">
       <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-brown">Catálogo</p>
       <h1 className="mt-2 text-3xl font-extrabold">Productos</h1>
+      {worksheetEnabled() ? <Link className="mt-3 inline-flex rounded-xl bg-primary px-4 py-2 font-bold text-white" href="/admin/productos">Volver a la planilla de productos</Link> : null}
       <p className="mt-1 text-muted-foreground">
         {total.toLocaleString('es-AR')} resultados encontrados.
       </p>
 
       <form className="mt-6 grid gap-3 rounded-2xl border bg-white p-4 shadow-sm md:grid-cols-[1fr_220px_auto]">
+        {worksheetEnabled() ? <input type="hidden" name="vista" value="fichas" /> : null}
         <label className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" />
           <input
@@ -244,6 +257,7 @@ export default async function AdminProductsPage({
       </ProductSelection>
 
       <ProductPagination
+        view={worksheetEnabled() ? 'fichas' : undefined}
         currentPage={page}
         totalPages={totalPages}
         query={query}

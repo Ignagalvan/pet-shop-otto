@@ -1,0 +1,44 @@
+/* Palette read from the client's STOCK Y PRECIO: theme accent5 tinted 80%,
+   accent2 sales, accent6 bag markup, yellow totals. No workbook data is edited. */
+.sheet {
+  --sheet-lilac: #ecd5e9;
+  --sheet-grid: #8b858b;
+  font-family: 'Aptos Narrow', 'Arial Narrow', Arial, sans-serif;
+  color: #191919;
+  border-collapse: collapse;
+  background: #fff;
+}
+.sheet th, .sheet td { border: 1px solid var(--sheet-grid); }
+.sheet thead { background: var(--sheet-lilac); color: #191919; }
+.sheet thead th { font-weight: 700; text-align: center; vertical-align: middle; }
+.sheet .letters th { background: #f2f2f2; color: #656565; padding: 4px 2px; font: 11px Arial, sans-serif; }
+.sheet tbody td { background: #fff; padding-top: 9px; padding-bottom: 9px; }
+.sheet tbody th { background: #fff; }
+.sheet tbody tr:hover td, .sheet tbody tr:hover th { background: #f8f2f7; }
+.sheet [data-column='sale'], .sheet [data-column='kgSale'] { color: #b34f16; }
+.sheet [data-column='sale'] strong, .sheet [data-column='kgSale'] strong { color: inherit; }
+.sheet [data-column='markup'] { color: #326d1d; }
+.sheet [data-column='rounding'] { background: #f5edf4; }
+.sheet [data-editing='true'] td, .sheet [data-editing='true'] th { background: #fff9db; }
+.sheet [data-editing='true'] input, .sheet [data-editing='true'] select { border-radius: 0; border-color: #217346; background: white; }
+.rowNumber { width: 32px; background: #f2f2f2 !important; color: #666; text-align: center; font: 11px Arial, sans-serif; }
+.total td, .total th { border-top: 2px solid #756775; background: #ffff00 !important; color: #78206e; padding: 9px 6px; font-weight: 700; text-align: right; }
+.tab { border: 1px solid #cfcfcf; border-top: 0; background: #f5f5f5; padding: 9px 14px; font-size: 12px; }
+.activeTab { background: #fff; color: #17653c; border-bottom: 3px solid #217346; font-weight: 700; }
+.swatch { display: inline-block; width: 11px; height: 11px; border: 1px solid #bbb; margin-right: 5px; vertical-align: -1px; }
+.viewport { overflow: auto; max-height: 70dvh; isolation: isolate; }
+.sheet thead { position: sticky; top: 0; z-index: 3; }
+.sheet thead tr > :nth-child(2) { position: sticky; left: 0; z-index: 4; background: var(--sheet-lilac); }
+.sheet thead tr > :last-child { position: sticky; right: 0; z-index: 4; background: var(--sheet-lilac); border-left: 2px solid #8b858b; }
+.sheet thead .letters > :nth-child(2), .sheet thead .letters > :last-child { background: #f2f2f2; }
+.sheet .productCell { position: sticky; left: 0; z-index: 1; border-right: 2px solid #8b858b; }
+.sheet .actionsCell { position: sticky; right: 0; z-index: 2; background: #fff; padding: 8px; min-width: 155px; border-left: 2px solid #8b858b; }
+.editableCell { width: 100%; min-height: 32px; padding: 4px; text-align: right; color: inherit; cursor: text; border: 1px solid transparent; }
+.editableCell:hover:not(:disabled), .editableCell:focus-visible { outline: 2px solid #217346; outline-offset: -2px; background: #eaf5ed; }
+.editableCell:disabled { cursor: default; opacity: .65; }
+.sheet [data-column='sale'], .sheet [data-column='kgSale'], .sheet [data-column='value'] { background: #faf7fa; }
+.sheet tbody [data-column='cost'], .sheet tbody [data-column='markup'], .sheet tbody [data-column='kgMarkup'], .sheet tbody [data-column='rounding'] { box-shadow: inset 0 -2px #21734633; }
+@media (max-width: 639px) {
+  .sheet .productCell, .sheet .actionsCell { position: static; }
+  .viewport .sheet { min-width: 900px; }
+}

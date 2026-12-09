@@ -69,9 +69,11 @@ function displayLiveOrderNumber(order: LiveOrder) {
 export function AdminShell({
   children,
   initialNewOrderCount,
+  worksheetEnabled = false,
 }: {
   children: ReactNode
   initialNewOrderCount: number
+  worksheetEnabled?: boolean
 }) {
   const pathname = usePathname()
   const router = useRouter()
@@ -237,7 +239,7 @@ export function AdminShell({
           Administración
         </p>
         <nav className="mt-3 space-y-1">
-          {links.map((link) => {
+          {(worksheetEnabled ? links.filter(link => link.href !== '/admin/importar') : links).map((link) => {
             const active =
               link.href === '/admin'
                 ? pathname === link.href
@@ -260,7 +262,7 @@ export function AdminShell({
                 )}
               >
                 <Icon className="size-5" />
-                <span>{link.label}</span>
+                <span>{worksheetEnabled && link.href === '/admin/productos' ? 'Planilla' : link.label}</span>
                 {isOrdersLink && newOrderCount > 0 && (
                   <span
                     key={`${newOrderCount}-${badgeAnimationId}`}
@@ -297,8 +299,8 @@ export function AdminShell({
   )
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[260px_minmax(0,1fr)]">
-      <aside className="sticky top-0 hidden h-dvh flex-col border-r bg-white lg:flex">
+    <div className={cn('lg:grid lg:grid-cols-[260px_minmax(0,1fr)]', worksheetEnabled ? 'min-h-[calc(100dvh-32px)]' : 'min-h-dvh')}>
+      <aside className={cn('sticky top-0 hidden flex-col border-r bg-white lg:flex', worksheetEnabled ? 'h-[calc(100dvh-32px)]' : 'h-dvh')}>
         {navigation}
       </aside>
 

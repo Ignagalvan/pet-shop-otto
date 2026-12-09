@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils'
 import { FavoriteButton } from './favorite-button'
 import { toKilograms } from '@/lib/sale-quantity'
 import { specialOrderLink, splitPurchase } from '@/lib/purchase-split'
+import {selectedFeatures} from '@/lib/selected-features'
 
 export function ProductDetailClient({ product, related }: { product: Product; related: Product[] }) {
   const router = useRouter()
@@ -101,7 +102,7 @@ export function ProductDetailClient({ product, related }: { product: Product; re
                 <legend className="mb-3 text-sm font-extrabold">Elegí la presentación</legend>
                 <div className="flex flex-wrap gap-2">
                   {product.variants.map((variant) => (
-                    <button key={variant.id} onClick={() => setVariantId(variant.id)} className={cn('rounded-xl border px-4 py-3 text-left transition-all', variant.id === variantId ? 'border-brand bg-brand-light ring-1 ring-brand' : 'border-border bg-card hover:border-brand/50')}>
+                    <button key={variant.id} aria-pressed={variant.id === variantId} onClick={() => setVariantId(variant.id)} className={cn('rounded-xl border px-4 py-3 text-left transition-all', variant.id === variantId ? 'border-brand bg-brand-light ring-1 ring-brand' : 'border-border bg-card hover:border-brand/50')}>
                       <span className="block text-sm font-bold">{variant.mode==='kg'?'Suelto':`Bolsa cerrada · ${variant.label}`}</span>
                       <span className="text-xs text-muted-foreground">{formatPrice(variant.price)}{variant.mode==='kg'?' / kg':''}</span>
                     </button>
@@ -169,7 +170,7 @@ export function ProductDetailClient({ product, related }: { product: Product; re
               <div>
                 <h3 className="font-bold">Características</h3>
                 <dl className="mt-3 divide-y divide-border">
-                  {product.features.map((feature) => <div key={feature.label} className="flex justify-between gap-4 py-2 text-sm"><dt className="text-muted-foreground">{feature.label}</dt><dd className="font-bold">{feature.value}</dd></div>)}
+                  {selectedFeatures(product,selected).map((feature) => <div key={feature.label} className="flex justify-between gap-4 py-2 text-sm"><dt className="text-muted-foreground">{feature.label}</dt><dd className="font-bold">{feature.value}</dd></div>)}
                 </dl>
               </div>
             </div>

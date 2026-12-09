@@ -7,6 +7,7 @@ import { StoreProvider } from '@/components/store-provider'
 import { ToastProvider } from '@/components/toast-provider'
 import { BRAND_FULL_NAME } from '@/lib/data'
 import { getPublicStoreSettings } from '@/lib/store-settings-server'
+import { localLabEnabled } from '@/lib/planilla/local-store'
 
 const nunito = Nunito({
   subsets: ['latin'],
@@ -49,6 +50,9 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  if (localLabEnabled()) {
+    return <html lang="es" className={`${nunito.variable} ${poppins.variable}`}><body className="min-h-dvh bg-[#f6f8fb]">{children}</body></html>
+  }
   const settings = await getPublicStoreSettings()
 
   return (

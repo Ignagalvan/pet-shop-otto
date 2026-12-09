@@ -115,6 +115,7 @@ function mapProduct(row: PublicProductRow, baseUrl: string): Product | null {
         label: variant.presentation || 'Presentación',
         price: Number(variant.package_price),
         mode: 'package',
+        weightKg: variant.package_weight_kg ? Number(variant.package_weight_kg) : undefined,
         stockCount: inventoryQuantity(variant.inventory),
         acceptsBackorder: row.on_request || variant.stock_status === 'on_request',
       })

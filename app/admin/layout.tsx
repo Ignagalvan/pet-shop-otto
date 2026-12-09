@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { AdminShell } from '@/components/admin/admin-shell'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
+import { worksheetEnabled } from '@/lib/planilla/feature'
 
 export default async function AdminLayout({
   children,
@@ -24,6 +25,7 @@ export default async function AdminLayout({
     <AdminShell
       key={`new-orders-${newOrderCount}`}
       initialNewOrderCount={newOrderCount}
+      worksheetEnabled={worksheetEnabled()}
     >
       {children}
     </AdminShell>

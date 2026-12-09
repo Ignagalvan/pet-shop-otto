@@ -17,11 +17,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   const isAdmin = pathname.startsWith('/admin')
 
   if (isAdmin) {
-    return <main className="min-h-dvh bg-[#f6f8fb]">{children}</main>
+    return <main className="min-h-dvh bg-[#f6f8fb]">{process.env.NEXT_PUBLIC_OTTO_INTEGRATED_REVIEW === '1' ? <p className="bg-amber-100 px-4 py-2 text-center text-xs font-bold">PRUEBA LOCAL · Base de datos separada de producción</p> : null}{children}</main>
   }
 
   return (
     <>
+      {process.env.NEXT_PUBLIC_OTTO_INTEGRATED_REVIEW === '1' ? <p className="bg-amber-100 px-4 py-2 text-center text-xs font-bold">TIENDA LOCAL DE PRUEBA · Sin datos ni mensajes de producción</p> : null}
       <PawEntrySplash />
       <div className="flex min-h-dvh flex-col">
         <SiteHeader />

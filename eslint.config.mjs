@@ -7,8 +7,11 @@ export default defineConfig([
   ...nextTypeScript,
   globalIgnores([
     '.next/**',
+    '.next-integrated/**',
+    '.next-release-check/**',
     '.netlify/**',
     '.codex-runtime/**',
+    'supabase/.temp/**',
     'node_modules/**',
     'next-env.d.ts',
   ]),
