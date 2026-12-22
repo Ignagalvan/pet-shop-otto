@@ -33,20 +33,22 @@
 .protection button { padding:7px 10px;border:1px solid #b5c7d7;background:white;border-radius:5px; }
 .sheet td[data-locked='true'] { background-image:repeating-linear-gradient(135deg,transparent,transparent 6px,#35516b0a 6px,#35516b0a 8px); }
 .status:empty { display:none; }
-:global([data-worksheet-view='compact']) .introRow { display:none; }
 :global([data-worksheet-view='compact']) .sheet { min-width:760px; }
 :global([data-worksheet-view='compact']) .sheet col { width:auto !important; }
 :global([data-worksheet-view='compact']) .sheet col:first-child { width:32px !important; }
 :global([data-worksheet-view='compact']) .sheet col:nth-child(2) { width:24% !important; }
 :global([data-worksheet-view='compact']) .sheet th,:global([data-worksheet-view='compact']) .sheet td { white-space:normal;overflow-wrap:anywhere;height:30px;padding:2px 3px; }
+:global([data-worksheet-view='compact']) .sheet .introRow :is(th,td) { height:18px;padding-block:0; }
+:global([data-worksheet-view='compact']) .sheet .introRow .title { font-size:1.5rem; }
 :global([data-worksheet-view='compact']) .sheet [data-column='0'] { line-height:1.2; }
 @container (max-width:1200px) {
- :global([data-worksheet-view='auto']) .introRow { display:none; }
  :global([data-worksheet-view='auto']) .sheet { min-width:760px; }
  :global([data-worksheet-view='auto']) .sheet col { width:auto !important; }
  :global([data-worksheet-view='auto']) .sheet col:first-child { width:32px !important; }
  :global([data-worksheet-view='auto']) .sheet col:nth-child(2) { width:24% !important; }
  :global([data-worksheet-view='auto']) .sheet th,:global([data-worksheet-view='auto']) .sheet td { white-space:normal;overflow-wrap:anywhere;height:30px;padding:2px 3px; }
+ :global([data-worksheet-view='auto']) .sheet .introRow :is(th,td) { height:18px;padding-block:0; }
+ :global([data-worksheet-view='auto']) .sheet .introRow .title { font-size:1.5rem; }
 }
 /* Give prices room as a whole number: never split the digits of an amount. */
 :global([data-worksheet-view='compact']) .sheet col:not(:first-child) { width:4% !important; }

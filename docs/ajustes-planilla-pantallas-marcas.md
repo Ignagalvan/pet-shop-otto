@@ -2,7 +2,7 @@
 
 Implementados en `codex/worksheet-small-screen-brands`. Sin publicación ni migraciones nuevas.
 
-- Vista automática/compacta/original y letra normal/grande. La vista compacta omite las filas decorativas, no los datos. Las hojas siguen visibles y la grilla tiene su propio desplazamiento.
+- Vista automática/compacta/original y letra normal/grande. La vista compacta reduce la altura de los primeros siete renglones y del título sin ocultarlos. Las hojas siguen visibles y la grilla tiene su propio desplazamiento.
 - En la planilla, la navegación lateral pasa a menú debajo de 1280 px para aprovechar el ancho. No se elimina la navegación.
 - Un único menú Archivo del libro; las herramientas menos frecuentes de stock quedan en Más herramientas.
 - Filtrar por marca y Cambiar / agregar marca. Elegir una existente o escribir otra la asigna al producto y sus presentaciones. No renombra la marca de los demás productos. La edición usa los metadatos más recientes y no modifica inventario ni precios.
