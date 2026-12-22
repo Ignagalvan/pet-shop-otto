@@ -1,32 +1,7 @@
 .workspace { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; overflow: hidden; padding: 0; min-width: 0; background: #f3f3f3; color: #191919; }
-.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 8px 0 14px; font: 13px Arial, sans-serif; }
-.toolbar h1,.toolbar h2 { margin-right: auto; font-size: 16px; font-weight: 600; }
-.editBar strong { margin-left: auto; padding: 4px 8px; color: #176b44; font-weight: normal; }
 .status button { border: 1px solid #999; padding: 3px 8px; margin-left: 8px; background: white; border-radius: 4px; }
-.toolbar { flex-shrink: 0; padding: 4px; }
-.stockTools { display: flex; flex-shrink: 0; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px; font: 12px Arial,sans-serif; max-height: 22dvh; overflow: auto; border: 1px solid #ccc; }
-.stockTools select,.stockTools input,.stockTools button { border: 1px solid #aaa; background: white; padding: 4px; }
-.stockTools select { max-width: min(310px,90vw); }
-.stockTools input { width: 80px; }
-.stockTools button { cursor: pointer; }
-.stockTools small { color: #555; }
-.toolbar input { margin-left: 8px; border: 1px solid #bbb; padding: 5px; background: white; }
-.toolbar details { position: relative; }
-.toolbar summary { cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none;min-height:36px;padding:7px 11px;border:1px solid #c2d3e2;border-radius:7px;background:#f5f8fc;color:#174a7e;font-weight:600; }
-.toolbar summary::-webkit-details-marker { display:none; }
-.toolbar details[open]>summary,.toolbar summary:hover { background:#e7f0fb; }
-.toolbar summary:focus-visible { outline:2px solid #174a7e;outline-offset:2px; }
-.toolbar .search { display:flex;align-items:center;gap:8px;padding:0 10px;min-height:36px;border:1px solid #c2d3e2;border-radius:7px;background:white;color:#58738b; }
-.toolbar .search:focus-within { outline:2px solid #174a7e;outline-offset:1px; }
-.toolbar .search input { margin:0;padding:8px 0;width:220px;max-width:45vw;border:0;outline:none;background:transparent;color:#213f58; }
-.search button { display:grid;place-items:center;border:0;background:transparent;padding:4px;color:#174a7e;cursor:pointer; }
-.fileMenu { position:absolute;right:0;top:42px;z-index:10;width:260px;display:grid;gap:4px;padding:8px;background:white;border:1px solid #becfdf;border-radius:9px;box-shadow:0 10px 30px #174a7e25;color:#174a7e; }
-.fileMenu a { padding: 10px; }
-.fileMenu a:hover { background: #eee; }
 .editBar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; min-height: 34px; border: 1px solid #ccc; background: white; font: 12px Arial, sans-serif; }
 .address { align-self: stretch; display: grid; place-items: center; width: 66px; border-right: 1px solid #ccc; color: #333; }
-.editBar button { border: 1px solid #999; padding: 3px 10px; background: #f3f3f3; }
-.editBar button:disabled { opacity: .5; }
 .status { min-height: 20px; font-size: 12px; margin: 3px 0; color: #434343; }
 .viewport { flex: 1 1 0; min-height: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid #aaa; background: white; }
 .sheet { table-layout: fixed; border-collapse: separate; border-spacing: 0; min-width: 1345px; width: 100%; font: var(--worksheet-font-size,0.875rem) 'Aptos Narrow', 'Arial Narrow', Arial, sans-serif; color: black; background: white; }
@@ -51,37 +26,13 @@
 .cell:disabled { cursor: default; }
 .cell:focus-visible { outline: 2px solid #217346; outline-offset: -2px; }
 .sheet input { width: 100%; background: white; font: inherit; color: black; text-align: right; outline: none; }
-.tabs { display: none; }
-.tabs > span { padding: 10px 18px; background: white; color: #217346; border-bottom: 3px solid #217346; font-weight: 600; }
-.tabs small { margin-left: auto; padding: 8px; }
 @media(max-width: 639px) { .workspace { padding: 8px; } .sheet [data-column='0'] { position: static; } }
-.stockTools { padding:9px 10px;gap:8px;border:1px solid #d5e0eb;background:#fff;border-radius:7px; }
-.stockTools>span { margin-right:auto;color:#3a5971; }
-.stockTools button { border:1px solid #c2d3e2;border-radius:6px;padding:8px 11px;color:#174a7e;font-weight:600; }
-.stockTools button:hover,.stockTools button[aria-pressed='true'] { background:#e9f3fc; }
 .protection { display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;background:#edf5fc;border-bottom:1px solid #cbd9e6;font:12px Arial,sans-serif;flex-shrink:0; }
 .protection label { display:flex;align-items:center;gap:6px; }
 .protection input { width:115px;padding:6px;background:white;border:1px solid #b5c7d7;border-radius:5px; }
 .protection button { padding:7px 10px;border:1px solid #b5c7d7;background:white;border-radius:5px; }
 .sheet td[data-locked='true'] { background-image:repeating-linear-gradient(135deg,transparent,transparent 6px,#35516b0a 6px,#35516b0a 8px); }
-.stockTools .primaryButton { background:#174a7e;color:white;border-color:#174a7e; }
-.stockTools .primaryButton:hover { background:#123d68; }
-.brandTools { display:flex;flex-shrink:0;align-items:center;flex-wrap:wrap;gap:8px;padding:4px 6px;background:white;font:12px Arial,sans-serif; }
-.brandTools label { display:flex;align-items:center;gap:6px; }
-.brandTools select,.brandTools button { border:1px solid #c2d3e2;border-radius:5px;background:white;padding:5px;color:#174a7e; }
-.brandTools select { max-width:200px; }
-.brandTools>span { overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:120px;color:#456077; }
 .status:empty { display:none; }
-.stockTools { overflow:visible;max-height:none;position:relative;z-index:8; }
-.stockMore { position:relative; }
-.stockMore summary { list-style:none;cursor:pointer;border:1px solid #c2d3e2;border-radius:6px;padding:5px 7px;background:white;color:#174a7e;font-weight:600; }
-.stockMore summary::-webkit-details-marker { display:none; }
-.stockMore>div { position:absolute;right:0;top:100%;z-index:10;padding:8px;display:grid;gap:6px;min-width:190px;border:1px solid #c2d3e2;border-radius:7px;background:white;box-shadow:0 8px 20px #174a7e25; }
-@media (max-height:600px) {
- .toolbar h2 { display:none; }
- .toolbar { gap:6px; }
- .editBar>span:not(.address) { display:none; }
-}
 :global([data-worksheet-view='compact']) .introRow { display:none; }
 :global([data-worksheet-view='compact']) .sheet { min-width:760px; }
 :global([data-worksheet-view='compact']) .sheet col { width:auto !important; }
@@ -89,9 +40,6 @@
 :global([data-worksheet-view='compact']) .sheet col:nth-child(2) { width:24% !important; }
 :global([data-worksheet-view='compact']) .sheet th,:global([data-worksheet-view='compact']) .sheet td { white-space:normal;overflow-wrap:anywhere;height:30px;padding:2px 3px; }
 :global([data-worksheet-view='compact']) .sheet [data-column='0'] { line-height:1.2; }
-:global([data-worksheet-view='compact']) .stockTools { padding:4px 6px;gap:5px; }
-:global([data-worksheet-view='compact']) .stockTools button { padding:5px 7px; }
-:global([data-worksheet-view='compact']) .stockTools>span { display:none; }
 @container (max-width:1200px) {
  :global([data-worksheet-view='auto']) .introRow { display:none; }
  :global([data-worksheet-view='auto']) .sheet { min-width:760px; }
@@ -99,9 +47,6 @@
  :global([data-worksheet-view='auto']) .sheet col:first-child { width:32px !important; }
  :global([data-worksheet-view='auto']) .sheet col:nth-child(2) { width:24% !important; }
  :global([data-worksheet-view='auto']) .sheet th,:global([data-worksheet-view='auto']) .sheet td { white-space:normal;overflow-wrap:anywhere;height:30px;padding:2px 3px; }
- :global([data-worksheet-view='auto']) .stockTools { padding:4px 6px;gap:5px; }
- :global([data-worksheet-view='auto']) .stockTools button { padding:5px 7px; }
- :global([data-worksheet-view='auto']) .stockTools>span { display:none; }
 }
 /* Give prices room as a whole number: never split the digits of an amount. */
 :global([data-worksheet-view='compact']) .sheet col:not(:first-child) { width:4% !important; }

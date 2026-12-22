@@ -1,17 +1,6 @@
 .workbook { position: relative; height: calc(100dvh - 64px - var(--worksheet-banner-offset,0px)); padding: 4px; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; color: #222; background: #f3f3f3; border: 1px solid #ccc; container-type: inline-size; }
 .expanded { position: fixed; inset: var(--worksheet-banner-offset,0px) 0 0; height: auto; z-index: 40; }
-.viewBar { display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px; background: white; border-bottom: 1px solid #ccc; }
-.viewBar h1 { font-size: 15px; font-weight: 700; color: #174a7e; }
-.viewBar h1,.viewBar button { display: inline-flex; align-items: center; gap: 7px; }
-.appToolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px; margin: 4px 0; flex-shrink: 0; max-height: 25dvh; overflow: auto; background: #fff; border: 1px solid #d5dfeb; border-radius: 10px; box-shadow: 0 2px 5px #174a7e0a; }
-.appToolbar>div { display: flex; flex-wrap: wrap; gap: 7px; padding-right: 10px; border-right: 1px solid #dce3ec; }
-.appToolbar>div:last-child { border: 0; }
-.appToolbar button,.appToolbar a { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 7px 10px; border: 1px solid #c9d6e5; border-radius: 7px; background: #f5f8fc; color: #174a7e; font: 600 12px Arial,sans-serif; text-decoration: none; }
-.appToolbar button:hover,.appToolbar a:hover { background: #e7f0fb; }
-.appToolbar svg { width: 17px; height: 17px; flex-shrink: 0; }
-.appToolbar .primaryAction { background: #174a7e; color: white; border-color: #174a7e; }
 .message>button { margin-left: 8px; border: 1px solid #b78024; border-radius: 5px; padding: 4px 8px; background: white; }
-.viewBar button { border: 1px solid #aaa; border-radius: 4px; background: #fff; padding: 5px 10px; font: 12px Arial,sans-serif; }
 .sheetArea { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
 .header { flex-shrink: 0; max-height: 22dvh; overflow: auto; }
 .sheetArea>.tools { flex-shrink: 0; max-height: 20dvh; overflow: auto; }
@@ -23,6 +12,7 @@
 .header button,.tools button,.formulaBar button,.newSheet button,.importPreview button { padding: 5px 9px; border: 1px solid #aaa; border-radius: 3px; background: white; }
 .header a { text-decoration: underline; }
 .message { min-height: 21px; font-size: 13px; margin: 6px; }
+.message:empty { display:none; }
 .formulaBar { background: white; }
 .formulaBar>strong { min-width: 52px; text-align: center; }
 .formulaBar>input { flex: 1; min-width: 220px; border: 1px solid #bbb; padding: 5px; }
@@ -57,17 +47,6 @@
 .protectionTools span { color:#4d6478; }
 .grid td[data-locked='true'] { background-image:repeating-linear-gradient(135deg,transparent,transparent 6px,#36566b08 6px,#36566b08 8px); }
 .cellLock { font:9px Arial,sans-serif;color:#60778b; }
-.appToolbar { overflow:visible;max-height:none;position:relative;z-index:12; }
-.menu { position:relative;font:12px Arial,sans-serif; }
-.menu>summary { cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;min-height:36px;padding:7px 12px;border:1px solid #c7d6e4;border-radius:7px;background:#f5f8fc;color:#174a7e;font-weight:600; }
-.menu>summary::-webkit-details-marker { display:none; }
-.menu>summary::after { content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 2px 4px; }
-.menu[open]>summary { background:#e7f0fb;border-color:#82a9cc; }
-.menu>summary:focus-visible { outline:2px solid #174a7e;outline-offset:2px; }
-.menu>div { position:absolute;top:42px;left:0;z-index:25;width:min(365px,80vw);max-height:55dvh;overflow:auto;padding:15px;display:flex;flex-direction:column;gap:9px;background:white;border:1px solid #becfdf;border-radius:9px;box-shadow:0 10px 30px #174a7e25;line-height:1.5; }
-.appToolbar>div:last-child .menu>div { left:auto;right:0; }
-.menu strong { font-weight:700;color:#174a7e; }
-.menu p { margin:0;color:#456077; }
 .modalForm { display:flex;flex-direction:column;gap:15px;font:14px Arial,sans-serif;line-height:1.5; }
 .modalForm>p,.modalForm>small { color:#536f85; }
 .modalForm label { display:flex;flex-direction:column;gap:6px;font-weight:600; }
@@ -81,22 +60,11 @@
 .importModal h3 { font-weight:700; }
 .importModal button { padding:8px 11px;border:1px solid #bed0e0;background:#f3f8fc;border-radius:6px; }
 .importModal>div { display:flex;align-items:center;justify-content:space-between;gap:10px; }
-.displayTools { display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:4px 8px;background:white;flex-shrink:0;font:12px Arial,sans-serif; }
-.displayTools label { display:flex;align-items:center;gap:6px; }
-.displayTools select { padding:5px;border:1px solid #bacddd;border-radius:5px;background:white;max-width:100%; }
 .workbook[data-worksheet-text='large'] { --worksheet-font-size:1rem; }
 .workbook[data-worksheet-text='large'] .grid { font-size:1rem; }
 @media (max-height:760px), (max-width:1200px) {
- .appToolbar { padding:4px 6px;margin:2px 0;gap:5px; }
- .viewBar { padding:3px 6px; }
  .message { margin:2px 6px;min-height:18px;font-size:12px; }
  .footnote { display:none; }
  .tabs { min-height:34px; }
  .tabs button { padding:6px 12px; }
-}
-@media (max-height:600px) {
- .displayTools { position:absolute;right:165px;top:4px;padding:0;gap:6px; }
- .displayTools select { max-width:150px; }
- .displayTools label { font-size:11px; }
- .viewBar h1 { font-size:12px; }
 }

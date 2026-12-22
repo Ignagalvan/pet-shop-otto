@@ -64,6 +64,16 @@ it('la vista integrada conserva únicamente las 12 columnas originales A a L', (
   expect(html).toContain('/admin/productos?vista=fichas')
   expect(JSON.stringify(state)).toBe(before)
 })
+it('agrupa las acciones en cinco menús cerrados y deja la venta local como acceso directo', () => {
+  const html = renderToStaticMarkup(<AdminWorksheet initial={emptySheet()} />)
+  expect([...html.matchAll(/<details[^>]+data-dismiss-menu="true"[^>]*><summary[^>]*>([^<]+)/g)].map(m => m[1]))
+    .toEqual(['Archivo','Hoja','Vista','Productos','Stock'])
+  expect(html).not.toMatch(/<details[^>]+\sopen(?:=|\s|>)/)
+  expect(html).toContain('Venta local</button>')
+  for (const action of ['Nueva hoja / mes','Nuevo producto','Agregar presentación','Ingresó mercadería','Abrir bolsa','Corregir kilos','Protección de celdas']) {
+    expect(html).toContain(action)
+  }
+})
 it('ofrece edición directa accesible en celdas, sin convertir stock o venta en entradas libres', () => {
   const state: SheetState = { ...emptySheet(), products: [{ id: 'p', name: 'Alimento adulto', brand: '', category: '', description: '', image: '', published: false, archived: false, looseKg: null, looseBasis: null }], variants: [{ id: 'v', productId: 'p', sku: 'AL-10', label: 'Bolsa 10 kg', cost: 10000.5, markup: 35, kgMarkup: 60, weightKg: 10, rounding: 100, stock: 3, sold: 0, opened: 0, incoming: 3 }] }
   const html = renderToStaticMarkup(<table><tbody><PlanillaRow excel compact variant={state.variants[0]} state={state} busy={false} save={async () => true} stock={() => {}} details={() => {}} /></tbody></table>)

@@ -1,4 +1,5 @@
 'use client'
+import Link from 'next/link'
 import {Search,X} from 'lucide-react'
 import {useCallback,useEffect,useRef,useState,useSyncExternalStore} from 'react'
 import type {SheetState,SheetCommand} from '@/lib/planilla/model'
@@ -12,6 +13,8 @@ import {ProductBrandDialog} from './product-brand-dialog'
 import {productBrandCommand} from '@/lib/planilla/catalog'
 import {StockMovementDialog,type StockMovementKind} from './stock-movement-dialog'
 import styles from './reference-sheet.module.css'
+import {WorksheetMenu} from './worksheet-menu'
+import toolbar from './worksheet-toolbar.module.css'
 const api='/api/admin/planilla'
 async function read(){const r=await fetch(api,{cache:'no-store'}),d=await r.json();if(!r.ok)throw Error(d.error);return d as SheetState}
 export type StockHistoryControls={undo:()=>void;redo:()=>void;canUndo:boolean;canRedo:boolean;restore:(queue:SavedPending)=>void}
@@ -73,10 +76,29 @@ export function ReferenceSheet({initial,onDirtyChange,onHistoryChange,active=tru
   }catch(e){setMessage(String(e));throw e}finally{setMoving(false)}
  }
  const totals:Record<number,string|number>={1:rows.reduce((n,r)=>n+r.variant.stock,0),3:referenceMoney(rows.reduce((n,r)=>n+r.variant.stock*r.variant.cost,0)),9:rows.reduce((n,r)=>n+r.variant.sold,0),10:rows.reduce((n,r)=>n+r.variant.opened,0)}
+ const movementDisabled=moving||!!snapshot.pending||protectBusy
  return <section className={styles.workspace} aria-label="Planilla de productos">
- <div className={styles.toolbar}><h2>STOCK Y PRECIO</h2><label className={styles.search}><Search size={17} aria-hidden="true"/><input aria-label="Buscar en la planilla" placeholder="Buscar producto o código…" value={query} onChange={e=>{if(finish())setQuery(e.target.value)}}/>{query?<button type="button" aria-label="Limpiar búsqueda" onClick={()=>{if(finish())setQuery('')}}><X size={15}/></button>:null}</label><div className={styles.brandTools}><label>Marca<select aria-label="Filtrar por marca" value={brandFilter} onChange={e=>{if(finish())setBrandFilter(e.target.value)}}><option value="">Todas las marcas</option>{brands.map(brand=><option key={brand} value={brand}>{brand}</option>)}</select></label><button disabled={dirty||!product} title={product?`Marca de ${product.name}: ${product.brand||'Sin marca'}`:undefined} onClick={()=>{if(product&&finish())setBrandProductId(product.id)}}>Cambiar / agregar marca</button></div></div>
- <div className={styles.editBar}><span className={styles.address}>{draft?.address??'A1'}</span><span>{draft?`Editar ${stockLabels[draft.column]}`:'Clic para editar · Enter / Tab cambia de celda · Ctrl+Z / Ctrl+Y'}</span><strong>{snapshot.pending||moving?'Guardando automáticamente…':snapshot.error?'Hay cambios pendientes':'Guardado automático activo'}</strong></div>
- <div className={styles.stockTools}><button disabled={dirty} onClick={()=>{if(finish())setCatalog('product')}}>Nuevo producto</button><button disabled={dirty||!state.products.some(p=>!p.archived)} onClick={()=>{if(finish())setCatalog('presentation')}}>Agregar presentación</button><span>{focused?<><strong>{product?.name}</strong> · {focused.stock} bolsas cerradas · {product?.looseKg??0} kg sueltos</>:'Seleccioná un producto'}</span><button className={styles.primaryButton} disabled={moving||!!snapshot.pending||protectBusy} onClick={()=>{if(finish())setMovement('sale')}}>Registrar venta local</button><button disabled={moving||!!snapshot.pending||protectBusy} onClick={()=>{if(finish())setMovement('incoming')}}>Ingresó mercadería</button><button disabled={moving||!!snapshot.pending||protectBusy} onClick={()=>{if(finish())setMovement('open')}}>Abrir bolsa</button><details data-dismiss-menu className={styles.stockMore}><summary>Más herramientas</summary><div><button disabled={moving||!!snapshot.pending||protectBusy} onClick={()=>{if(finish())setMovement('adjust_loose')}}>Corregir kilos</button><button data-stock-protection-surface aria-pressed={protecting} onClick={()=>{if(finish())setProtecting(v=>!v)}}>Protección de celdas</button></div></details></div>
+ <div className={`${toolbar.bar} ${toolbar.stockBar}`} aria-label="Herramientas de stock">
+  <label className={toolbar.search}><Search size={16} aria-hidden="true"/><input aria-label="Buscar en la planilla" placeholder="Buscar producto o código…" value={query} onChange={e=>{if(finish())setQuery(e.target.value)}}/>{query?<button type="button" aria-label="Limpiar búsqueda" onClick={()=>{if(finish())setQuery('')}}><X size={15}/></button>:null}</label>
+  <label className={toolbar.filter}><span>Marca</span><select aria-label="Filtrar por marca" value={brandFilter} onChange={e=>{if(finish())setBrandFilter(e.target.value)}}><option value="">Todas las marcas</option>{brands.map(brand=><option key={brand} value={brand}>{brand}</option>)}</select></label>
+  <WorksheetMenu label="Productos">
+   {product?<p>Seleccionado: <strong>{product.name}</strong> · {product.brand||'Sin marca'}</p>:null}
+   <button type="button" disabled={dirty} onClick={()=>{if(finish())setCatalog('product')}}>Nuevo producto</button>
+   <button type="button" disabled={dirty||!state.products.some(p=>!p.archived)} onClick={()=>{if(finish())setCatalog('presentation')}}>Agregar presentación</button>
+   <button type="button" disabled={dirty||!product} onClick={()=>{if(product&&finish())setBrandProductId(product.id)}}>Cambiar / agregar marca</button>
+   <Link href="/admin/productos?vista=fichas">Fotos y publicación</Link>
+  </WorksheetMenu>
+  <WorksheetMenu label="Stock">
+   {focused?<p>{focused.stock} bolsas cerradas · {product?.looseKg??0} kg sueltos</p>:null}
+   <button type="button" disabled={movementDisabled} onClick={()=>{if(finish())setMovement('incoming')}}>Ingresó mercadería</button>
+   <button type="button" disabled={movementDisabled} onClick={()=>{if(finish())setMovement('open')}}>Abrir bolsa</button>
+   <button type="button" disabled={movementDisabled} onClick={()=>{if(finish())setMovement('adjust_loose')}}>Corregir kilos</button>
+   <hr/>
+   <button type="button" data-stock-protection-surface aria-pressed={protecting} onClick={()=>{if(finish())setProtecting(v=>!v)}}>Protección de celdas</button>
+  </WorksheetMenu>
+  <button type="button" className={`${toolbar.control} ${toolbar.primary}`} disabled={movementDisabled} onClick={()=>{if(finish())setMovement('sale')}}>Venta local</button>
+ </div>
+ {draft?<div className={styles.editBar}><span className={styles.address}>{draft.address}</span><span>Editar {stockLabels[draft.column]}</span></div>:null}
  {protecting?<div data-stock-protection-surface className={styles.protection}><label>Celda o rango<input aria-label="Rango de stock a proteger" value={range} onChange={e=>setRange(e.target.value.toUpperCase())}/></label><button disabled={!protection||protectBusy||!!snapshot.pending} onClick={()=>void protect(true)}>Bloquear selección</button><button disabled={!protection||protectBusy||!!snapshot.pending} onClick={()=>void protect(false)}>Desbloquear selección</button><span>Marcá celdas con clic o Mayús + clic. El bloqueo impide escribir, no los pedidos ni los botones.</span></div>:null}
  <p role={snapshot.error?'alert':'status'} className={styles.status}>{snapshot.error||message}{snapshot.error?<><button onClick={()=>void editor.retry()}>Reintentar guardado</button><button onClick={()=>{if(window.confirm('¿Descartar solo las ediciones pendientes que no se pudieron guardar?'))void editor.discard()}}>Descartar pendientes</button></>:null}</p>
  <div data-stock-protection-surface className={styles.viewport}><table className={styles.sheet}><caption className="sr-only">STOCK Y PRECIO. Columnas A a L del Excel original.</caption><colgroup><col style={{width:32}}/>{referenceWidths.map((width,index)=><col key={index} style={{width}}/>)}</colgroup><thead>
