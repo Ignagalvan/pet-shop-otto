@@ -29,7 +29,7 @@
 .editBar button:disabled { opacity: .5; }
 .status { min-height: 20px; font-size: 12px; margin: 3px 0; color: #434343; }
 .viewport { flex: 1 1 0; min-height: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid #aaa; background: white; }
-.sheet { table-layout: fixed; border-collapse: separate; border-spacing: 0; min-width: 1345px; width: 100%; font: 11pt 'Aptos Narrow', 'Arial Narrow', Arial, sans-serif; color: black; background: white; }
+.sheet { table-layout: fixed; border-collapse: separate; border-spacing: 0; min-width: 1345px; width: 100%; font: var(--worksheet-font-size,0.875rem) 'Aptos Narrow', 'Arial Narrow', Arial, sans-serif; color: black; background: white; }
 .sheet th, .sheet td { padding: 0 4px; height: 22px; border-right: 1px solid #808080; border-bottom: 1px solid #808080; vertical-align: middle; white-space: nowrap; }
 .sheet td { text-align: right; }
 .sheet tbody [data-column='0'] { text-align: left; }
@@ -66,3 +66,61 @@
 .sheet td[data-locked='true'] { background-image:repeating-linear-gradient(135deg,transparent,transparent 6px,#35516b0a 6px,#35516b0a 8px); }
 .stockTools .primaryButton { background:#174a7e;color:white;border-color:#174a7e; }
 .stockTools .primaryButton:hover { background:#123d68; }
+.brandTools { display:flex;flex-shrink:0;align-items:center;flex-wrap:wrap;gap:8px;padding:4px 6px;background:white;font:12px Arial,sans-serif; }
+.brandTools label { display:flex;align-items:center;gap:6px; }
+.brandTools select,.brandTools button { border:1px solid #c2d3e2;border-radius:5px;background:white;padding:5px;color:#174a7e; }
+.brandTools select { max-width:200px; }
+.brandTools>span { overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:120px;color:#456077; }
+.status:empty { display:none; }
+.stockTools { overflow:visible;max-height:none;position:relative;z-index:8; }
+.stockMore { position:relative; }
+.stockMore summary { list-style:none;cursor:pointer;border:1px solid #c2d3e2;border-radius:6px;padding:5px 7px;background:white;color:#174a7e;font-weight:600; }
+.stockMore summary::-webkit-details-marker { display:none; }
+.stockMore>div { position:absolute;right:0;top:100%;z-index:10;padding:8px;display:grid;gap:6px;min-width:190px;border:1px solid #c2d3e2;border-radius:7px;background:white;box-shadow:0 8px 20px #174a7e25; }
+@media (max-height:600px) {
+ .toolbar h2 { display:none; }
+ .toolbar { gap:6px; }
+ .editBar>span:not(.address) { display:none; }
+}
+:global([data-worksheet-view='compact']) .introRow { display:none; }
+:global([data-worksheet-view='compact']) .sheet { min-width:760px; }
+:global([data-worksheet-view='compact']) .sheet col { width:auto !important; }
+:global([data-worksheet-view='compact']) .sheet col:first-child { width:32px !important; }
+:global([data-worksheet-view='compact']) .sheet col:nth-child(2) { width:24% !important; }
+:global([data-worksheet-view='compact']) .sheet th,:global([data-worksheet-view='compact']) .sheet td { white-space:normal;overflow-wrap:anywhere;height:30px;padding:2px 3px; }
+:global([data-worksheet-view='compact']) .sheet [data-column='0'] { line-height:1.2; }
+:global([data-worksheet-view='compact']) .stockTools { padding:4px 6px;gap:5px; }
+:global([data-worksheet-view='compact']) .stockTools button { padding:5px 7px; }
+:global([data-worksheet-view='compact']) .stockTools>span { display:none; }
+@container (max-width:1200px) {
+ :global([data-worksheet-view='auto']) .introRow { display:none; }
+ :global([data-worksheet-view='auto']) .sheet { min-width:760px; }
+ :global([data-worksheet-view='auto']) .sheet col { width:auto !important; }
+ :global([data-worksheet-view='auto']) .sheet col:first-child { width:32px !important; }
+ :global([data-worksheet-view='auto']) .sheet col:nth-child(2) { width:24% !important; }
+ :global([data-worksheet-view='auto']) .sheet th,:global([data-worksheet-view='auto']) .sheet td { white-space:normal;overflow-wrap:anywhere;height:30px;padding:2px 3px; }
+ :global([data-worksheet-view='auto']) .stockTools { padding:4px 6px;gap:5px; }
+ :global([data-worksheet-view='auto']) .stockTools button { padding:5px 7px; }
+ :global([data-worksheet-view='auto']) .stockTools>span { display:none; }
+}
+/* Give prices room as a whole number: never split the digits of an amount. */
+:global([data-worksheet-view='compact']) .sheet col:not(:first-child) { width:4% !important; }
+:global([data-worksheet-view='compact']) .sheet col:nth-child(2) { width:22% !important; }
+:global([data-worksheet-view='compact']) .sheet col:nth-child(n+4):nth-child(-n+8),
+:global([data-worksheet-view='compact']) .sheet col:nth-child(10) { width:9.666667% !important; }
+:global([data-worksheet-view='compact']) .sheet td { overflow-wrap:normal; }
+:global([data-worksheet-view='compact']) .sheet tbody [data-column='0'] { overflow-wrap:anywhere; }
+:global([data-worksheet-view='compact']) .sheet .headings th { font-size:0.75rem;height:48px;overflow-wrap:normal; }
+:global([data-worksheet-view='compact']) .sheet .letters th { height:22px; }
+:global([data-worksheet-view='compact'][data-worksheet-text='large']) .sheet { min-width:980px; }
+@container (max-width:1200px) {
+ :global([data-worksheet-view='auto']) .sheet col:not(:first-child) { width:4% !important; }
+ :global([data-worksheet-view='auto']) .sheet col:nth-child(2) { width:22% !important; }
+ :global([data-worksheet-view='auto']) .sheet col:nth-child(n+4):nth-child(-n+8),
+ :global([data-worksheet-view='auto']) .sheet col:nth-child(10) { width:9.666667% !important; }
+ :global([data-worksheet-view='auto']) .sheet td { overflow-wrap:normal; }
+ :global([data-worksheet-view='auto']) .sheet tbody [data-column='0'] { overflow-wrap:anywhere; }
+ :global([data-worksheet-view='auto']) .sheet .headings th { font-size:0.75rem;height:48px;overflow-wrap:normal; }
+ :global([data-worksheet-view='auto']) .sheet .letters th { height:22px; }
+ :global([data-worksheet-view='auto'][data-worksheet-text='large']) .sheet { min-width:980px; }
+}

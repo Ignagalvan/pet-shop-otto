@@ -81,6 +81,7 @@ export function AdminShell({
   const [open, setOpen] = useState(false)
   const [newOrderCount, setNewOrderCount] = useState(initialNewOrderCount)
   const [badgeAnimationId, setBadgeAnimationId] = useState(0)
+  const worksheetPage = worksheetEnabled && (pathname === '/admin/productos' || pathname === '/admin/planilla')
 
   useEffect(() => {
     router.prefetch('/admin')
@@ -228,7 +229,7 @@ export function AdminShell({
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="rounded-xl p-2 text-muted-foreground lg:hidden"
+          className={cn('rounded-xl p-2 text-muted-foreground', worksheetPage ? 'xl:hidden' : 'lg:hidden')}
           aria-label="Cerrar menú"
         >
           <X className="size-5" />
@@ -299,13 +300,13 @@ export function AdminShell({
   )
 
   return (
-    <div className={cn('lg:grid lg:grid-cols-[260px_minmax(0,1fr)]', worksheetEnabled ? 'min-h-[calc(100dvh-32px)]' : 'min-h-dvh')}>
-      <aside className={cn('sticky top-0 hidden flex-col border-r bg-white lg:flex', worksheetEnabled ? 'h-[calc(100dvh-32px)]' : 'h-dvh')}>
+    <div className={cn(worksheetPage ? 'xl:grid xl:grid-cols-[220px_minmax(0,1fr)]' : 'lg:grid lg:grid-cols-[260px_minmax(0,1fr)]', worksheetEnabled ? 'min-h-[calc(100dvh-32px)]' : 'min-h-dvh')}>
+      <aside className={cn('sticky top-0 hidden flex-col border-r bg-white', worksheetPage ? 'xl:flex' : 'lg:flex', worksheetEnabled ? 'h-[calc(100dvh-32px)]' : 'h-dvh')}>
         {navigation}
       </aside>
 
       {open && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className={cn('fixed inset-0 z-50', worksheetPage ? 'xl:hidden' : 'lg:hidden')}>
           <button
             type="button"
             aria-label="Cerrar menú"
@@ -323,7 +324,7 @@ export function AdminShell({
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="rounded-xl border p-2 lg:hidden"
+            className={cn('rounded-xl border p-2', worksheetPage ? 'xl:hidden' : 'lg:hidden')}
             aria-label="Abrir menú"
           >
             <Menu className="size-5" />

@@ -10,6 +10,13 @@ it('usa encabezados originales sin agregar ni renombrar columnas', () => {
 it('identifica el producto aunque la presentación nueva se llame solo Bolsa 10 kg',()=>{
  expect(referenceRow({...product,name:'Alimento adulto'},{...variant,label:'Bolsa 10 kg'})[0]).toBe('Alimento adulto · Bolsa 10 kg')
 })
+it('una presentación de 1 kg no hereda el peso de 10 kg del nombre importado',()=>{
+ expect(referenceRow({...product,name:'AGILITY GATO ADULTO10KG'},{...variant,label:'Bolsa 1 kg',weightKg:1})[0]).toBe('AGILITY GATO ADULTO · Bolsa 1 kg')
+ expect(referenceRow({...product,name:'AGILITY GATO ADULTO 10 KG'},{...variant,label:'5 kg',weightKg:5})[0]).toBe('AGILITY GATO ADULTO · 5 kg')
+})
+it('respeta un nombre completo nuevo sin anteponer el nombre anterior',()=>{
+ expect(referenceRow(product,{...variant,label:'Nombre corregido del alimento'})[0]).toBe('Nombre corregido del alimento')
+})
 it('mantiene el nombre completo, cantidades y orden de las 12 celdas sin modificar datos', () => {
   const before = JSON.stringify({product,variant})
   const row = referenceRow(product,variant)

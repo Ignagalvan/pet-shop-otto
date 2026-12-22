@@ -22,6 +22,11 @@ it('protección persistida bloquea escritura manual, no movimientos ni precios d
   expect((await db.query("select id from products where name='No debe quedar'")).rows).toHaveLength(0)
   await db.query('select apply_admin_worksheet($1,$2,$3::jsonb)',[randomUUID(),(await snapshot()).revision,JSON.stringify({type:'create_presentation',productId:created[0].id,variant:{...createItem.variant,sku:'ATOMIC-5',label:'Bolsa 5 kg',weightKg:5},stock:2})])
   expect((await db.query('select id from product_variants where product_id=$1',[created[0].id])).rows).toHaveLength(2)
+  const added=(await db.query<{presentation:string;package_weight_kg:string}>("select presentation,package_weight_kg from product_variants where sku='ATOMIC-5'")).rows[0]
+  expect(added.presentation).toBe('Bolsa 5 kg');expect(Number(added.package_weight_kg)).toBe(5)
+  await db.query('select apply_admin_worksheet($1,$2,$3::jsonb)',[randomUUID(),(await snapshot()).revision,JSON.stringify({type:'product',id:created[0].id,data:{...createItem.product,brand:'Marca nueva desde planilla'}})])
+  expect((await db.query<{brand:string}>("select b.name brand from products p join brands b on b.id=p.brand_id where p.id=$1",[created[0].id])).rows[0].brand).toBe('Marca nueva desde planilla')
+  expect(Number((await db.query<{quantity:string}>("select i.quantity from inventory i join product_variants v on v.id=i.variant_id where v.sku='ATOMIC-5'")).rows[0].quantity)).toBe(2)
   const keys=[`${vid}:1`,`${vid}:2`,`${vid}:5`],op=randomUUID()
   const protect=async(rev:number,cells:string[],id=randomUUID())=>(await db.query<{p:{revision:number;cells:string[]}}>('select set_worksheet_cell_protection($1,$2::jsonb,$3) p',[rev,JSON.stringify(cells),id])).rows[0].p
   const saved=await protect(0,keys,op);expect(saved.cells).toHaveLength(3);expect((await protect(0,keys,op)).revision).toBe(1)

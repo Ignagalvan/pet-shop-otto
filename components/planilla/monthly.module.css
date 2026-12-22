@@ -1,4 +1,4 @@
-.workbook { position: relative; height: calc(100dvh - 96px); padding: 4px; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; color: #222; background: #f3f3f3; border: 1px solid #ccc; }
+.workbook { position: relative; height: calc(100dvh - 64px - var(--worksheet-banner-offset,0px)); padding: 4px; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; color: #222; background: #f3f3f3; border: 1px solid #ccc; container-type: inline-size; }
 .expanded { position: fixed; inset: var(--worksheet-banner-offset,0px) 0 0; height: auto; z-index: 40; }
 .viewBar { display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px; background: white; border-bottom: 1px solid #ccc; }
 .viewBar h1 { font-size: 15px; font-weight: 700; color: #174a7e; }
@@ -81,3 +81,22 @@
 .importModal h3 { font-weight:700; }
 .importModal button { padding:8px 11px;border:1px solid #bed0e0;background:#f3f8fc;border-radius:6px; }
 .importModal>div { display:flex;align-items:center;justify-content:space-between;gap:10px; }
+.displayTools { display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:4px 8px;background:white;flex-shrink:0;font:12px Arial,sans-serif; }
+.displayTools label { display:flex;align-items:center;gap:6px; }
+.displayTools select { padding:5px;border:1px solid #bacddd;border-radius:5px;background:white;max-width:100%; }
+.workbook[data-worksheet-text='large'] { --worksheet-font-size:1rem; }
+.workbook[data-worksheet-text='large'] .grid { font-size:1rem; }
+@media (max-height:760px), (max-width:1200px) {
+ .appToolbar { padding:4px 6px;margin:2px 0;gap:5px; }
+ .viewBar { padding:3px 6px; }
+ .message { margin:2px 6px;min-height:18px;font-size:12px; }
+ .footnote { display:none; }
+ .tabs { min-height:34px; }
+ .tabs button { padding:6px 12px; }
+}
+@media (max-height:600px) {
+ .displayTools { position:absolute;right:165px;top:4px;padding:0;gap:6px; }
+ .displayTools select { max-width:150px; }
+ .displayTools label { font-size:11px; }
+ .viewBar h1 { font-size:12px; }
+}

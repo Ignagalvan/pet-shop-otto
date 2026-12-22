@@ -1,6 +1,7 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
 import {commandSchema,type Prices,type SheetCommand,type SheetState} from '@/lib/planilla/model'
+import {referenceProductLabel} from '@/lib/planilla/reference-layout'
 import {CenteredDialog} from './centered-dialog'
 import {Field,PricingFields,fieldClass,buttonClass,secondaryClass} from './fields'
 
@@ -25,7 +26,9 @@ export function CatalogItemDialog({state,mode,initialProductId,busy,onApply,onCl
   <form onSubmit={e=>{e.preventDefault();void submit()}} className="grid gap-4">
    <fieldset disabled={busy} className="grid min-w-0 gap-4">
     {mode==='product'?<><Field label="Nombre del producto (sin peso)" required minLength={2} maxLength={180} value={product.name} onChange={e=>setProduct({...product,name:e.target.value})}/><div className="grid gap-3 sm:grid-cols-2"><Field label="Marca" maxLength={200} value={product.brand} onChange={e=>setProduct({...product,brand:e.target.value})}/><label className="grid gap-1 text-xs font-bold text-slate-600">Categoría<select className={fieldClass} value={product.category} onChange={e=>setProduct({...product,category:e.target.value})}><option value="">Completar después</option>{categories.map(name=><option key={name} value={name}>{name}</option>)}</select></label></div><label className="grid gap-1 text-sm">Descripción<textarea className={fieldClass} rows={2} maxLength={5000} value={product.description} onChange={e=>setProduct({...product,description:e.target.value})}/></label></>:<label className="grid gap-1 text-sm">Producto al que pertenece<select className={fieldClass} required value={productId} onChange={e=>setProductId(e.target.value)}><option value="">Elegí el producto</option>{state.products.filter(p=>!p.archived).map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>}
-    <div className="grid gap-3 sm:grid-cols-2"><Field label="Código único" required maxLength={300} value={sku} onChange={e=>setSku(e.target.value)}/><Field label="Presentación (ej.: Bolsa 10 kg)" required maxLength={300} value={label} onChange={e=>setLabel(e.target.value)}/></div>
+    {mode==='product'?<label className="grid gap-1 text-sm">Elegir una marca existente<select className={fieldClass} value="" onChange={e=>setProduct({...product,brand:e.target.value})}><option value="">O escribí una nueva en Marca</option>{[...new Set(state.products.map(p=>p.brand).filter(Boolean))].sort().map(name=><option key={name} value={name}>{name}</option>)}</select></label>:null}
+    <div className="grid gap-3 sm:grid-cols-2"><Field label="Código único" required maxLength={300} value={sku} onChange={e=>setSku(e.target.value)}/><Field label="Presentación (ej.: Bolsa 1 kg)" required maxLength={300} value={label} onChange={e=>setLabel(e.target.value)}/></div>
+    {label.trim()?<p className="rounded-lg bg-blue-50 p-3 text-sm">Nombre en la planilla: <strong>{referenceProductLabel(mode==='product'?product:state.products.find(p=>p.id===productId)??{name:''},{label})}</strong></p>:null}
     <div className="[&>div]:lg:grid-cols-3"><PricingFields value={prices} change={setPrices}/></div>
     <Field label="Stock inicial cerrado (bolsas / unidades)" required type="number" min="0" max="1000000" step="1" value={stock} onChange={e=>setStock(e.target.value)}/>
    </fieldset>
